@@ -19,11 +19,17 @@ export const savePhoto = async (
     const filename = `${photoName}_${timestamp}.jpg`;
     const folderDir = getFolderDir(folderId);
 
+    // Ensure folder directory exists
+    if (!folderDir.exists) {
+      folderDir.create();
+    }
+
     // Copy photo to folder directory
     const sourceFile = new File(photoUri);
-    sourceFile.copy(folderDir);
-
     const destinationFile = new File(folderDir, filename);
+
+    // Perform the copy operation
+    await sourceFile.copy(destinationFile);
 
     const photo: Photo = {
       id: `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,

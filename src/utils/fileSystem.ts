@@ -180,10 +180,15 @@ export const savePhoto = async (
     const filename = `${photoName}_${timestamp}.jpg`;
     const projectDir = getProjectDir(projectId);
 
+    // Ensure project directory exists
+    if (!projectDir.exists) {
+      projectDir.create();
+    }
+
     // Copy photo to project directory
     const sourceFile = new File(photoUri);
     const destinationFile = new File(projectDir, filename);
-    sourceFile.copy(projectDir);
+    await sourceFile.copy(destinationFile);
 
     const photo: Photo = {
       id: `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
